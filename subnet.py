@@ -1,7 +1,13 @@
 import ipaddress
 
 text = input("Enter IP/prefix (e.g. 192.168.1.10/26): ").strip()
-interface = ipaddress.ip_interface(text)
+
+try:
+    interface = ipaddress.ip_interface(text)
+except ValueError:
+    print("Invalid IP address or prefix. Use format like 192.168.1.10/26.")
+    raise SystemExit(1)
+
 network = interface.network
 
 print(f"Network: {network.network_address}")
